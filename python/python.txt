@@ -1,0 +1,206 @@
+Indentación: Python usa 4 espacios por nivel (no tabs)
+
+Comentarios: # para una línea, ''' o """ para múltiples líneas
+
+Zen de Python: import this para principios de diseño
+
+Virtual Environments: Usa venv para aislar dependencias
+
+PEP8: Sigue la guía de estilo oficial
+
+
+# Variables básicas
+entero = 10
+flotante = 3.14
+cadena = "Hola Mundo"
+booleano = True
+nulo = None
+
+# Tipo de dato
+type(entero)  # <class 'int'>
+
+# Conversión de tipos
+str(10)       # "10"
+int("10")     # 10
+float("3.14") # 3.14
+
+# Aritméticos
+a + b    # Suma
+a - b    # Resta
+a * b    # Multiplicación
+a / b    # División
+a // b   # División entera
+a % b    # Módulo
+a ** b   # Potencia
+
+# Comparación
+a == b   # Igual
+a != b   # Diferente
+a < b    # Menor que
+a > b    # Mayor que
+a <= b   # Menor o igual
+a >= b   # Mayor o igual
+
+# Lógicos
+a and b  # Y lógico
+a or b   # O lógico
+not a    # Negación
+
+# Asignación
+a = 5
+a += 1   # a = a + 1
+a -= 1   # a = a - 1
+a *= 2   # a = a * 2
+
+# Condicional if
+if condicion:
+    # código
+elif otra_condicion:
+    # código
+else:
+    # código
+
+# Bucle for
+for i in range(5):      # 0, 1, 2, 3, 4
+    print(i)
+
+for elemento in lista:
+    print(elemento)
+
+# Bucle while
+while condicion:
+    # código
+    break    # Salir del bucle
+    continue # Saltar a la siguiente iteración
+
+# Función básica
+def mi_funcion(parametro):
+    return parametro * 2
+
+# Parámetros por defecto
+def saludar(nombre="Mundo"):
+    return f"Hola {nombre}"
+
+# Argumentos variables
+def sumar(*args):
+    return sum(args)
+
+# Argumentos con clave
+def persona(**kwargs):
+    for clave, valor in kwargs.items():
+        print(f"{clave}: {valor}")
+
+# Función lambda
+doble = lambda x: x * 2
+
+lista = [1, 2, 3, 4, 5]
+lista.append(6)          # Añadir elemento
+lista.extend([7, 8])     # Extender lista
+lista.insert(0, 0)       # Insertar en posición
+lista.remove(0)          # Remover elemento
+elemento = lista.pop()   # Remover y devolver último elemento
+lista.sort()             # Ordenar
+lista.reverse()          # Invertir orden
+
+tupla = (1, 2, 3)        # Inmutable
+
+diccionario = {"clave": "valor", "edad": 25}
+diccionario["nueva_clave"] = "nuevo_valor"
+valor = diccionario.get("clave", "valor_por_defecto")
+claves = diccionario.keys()
+valores = diccionario.values()
+items = diccionario.items()
+
+conjunto = {1, 2, 3, 3}  # {1, 2, 3} - Elimina duplicados
+conjunto.add(4)
+conjunto.remove(1)
+
+# Lectura
+with open("archivo.txt", "r") as archivo:
+    contenido = archivo.read()
+    lineas = archivo.readlines()
+
+# Escritura
+with open("archivo.txt", "w") as archivo:
+    archivo.write("Hola Mundo")
+
+# Añadir contenido
+with open("archivo.txt", "a") as archivo:
+    archivo.write("Nueva línea")
+
+class Persona:
+    # Constructor
+    def __init__(self, nombre, edad):
+        self.nombre = nombre
+        self.edad = edad
+    
+    # Método de instancia
+    def presentarse(self):
+        return f"Soy {self.nombre} y tengo {self.edad} años"
+    
+    # Método estático
+    @staticmethod
+    def metodo_estatico():
+        return "Método estático"
+    
+    # Método de clase
+    @classmethod
+    def desde_nacimiento(cls, nombre, año_nacimiento):
+        edad = 2024 - año_nacimiento
+        return cls(nombre, edad)
+
+# Herencia
+class Estudiante(Persona):
+    def __init__(self, nombre, edad, carrera):
+        super().__init__(nombre, edad)
+        self.carrera = carrera
+
+import math
+import random
+import datetime
+import os
+import sys
+
+# Math
+math.sqrt(16)        # 4.0
+math.pi             # 3.141592653589793
+
+# Random
+random.randint(1, 10)  # Número aleatorio entre 1 y 10
+random.choice(lista)   # Elemento aleatorio de lista
+
+# Datetime
+ahora = datetime.datetime.now()
+fecha = datetime.date(2024, 1, 1)
+
+# OS
+os.getcwd()          # Directorio actual
+os.listdir()         # Listar archivos
+
+# Sys
+sys.argv             # Argumentos de línea de comandos
+
+try:
+    # Código que puede fallar
+    resultado = 10 / 0
+except ZeroDivisionError:
+    print("No se puede dividir por cero")
+except Exception as e:
+    print(f"Error: {e}")
+else:
+    print("Todo salió bien")
+finally:
+    print("Esto siempre se ejecuta")
+
+# Crear lista
+cuadrados = [x**2 for x in range(10)]
+
+# Con condición
+pares = [x for x in range(20) if x % 2 == 0]
+
+# Diccionario comprehension
+cuadrados_dict = {x: x**2 for x in range(5)}
+
+# Set comprehension
+unicos = {x for x in [1, 2, 2, 3, 4, 4]}
+

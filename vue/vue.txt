@@ -1,0 +1,409 @@
+Composition API: Nueva forma de organizar la lógica
+
+Mejor rendimiento: Renderizado más rápido y menor tamaño
+
+TypeScript: Soporte nativo mejorado
+
+Teleport: Nuevo componente para modales
+
+Suspense: Manejo de async components
+
+<template>
+  <div>{{ message }}</div>
+  <button @click="increment">{{ count }}</button>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+
+// Reactividad
+const message = ref('Hola Vue!')
+const count = ref(0)
+
+// Métodos
+function increment() {
+  count.value++
+}
+
+// Lifecycle hooks
+onMounted(() => {
+  console.log('Componente montado')
+})
+</script>
+
+<template>
+  <!-- Interpolación -->
+  <h1>{{ title }}</h1>
+  
+  <!-- Bind de atributos -->
+  <div :class="{ active: isActive }"></div>
+  <img :src="imageUrl" alt="">
+  
+  <!-- Eventos -->
+  <button @click="handleClick">Click me</button>
+  <input @input="handleInput" v-model="text">
+  
+  <!-- Condicionales -->
+  <div v-if="show">Visible</div>
+  <div v-else>Oculto</div>
+  
+  <!-- Bucles -->
+  <li v-for="item in items" :key="item.id">
+    {{ item.name }}
+  </li>
+</template>
+
+
+Directiva	Descripción	        Ejemplo
+v-if	    Render condicional	v-if="show"
+v-for	    Bucle	            v-for="item in items"
+v-bind	    Bind atributos	    :class="myClass"
+v-on	    Listeners eventos	@click="handler"
+v-model	    Two-way binding	    v-model="inputText"
+v-show	    Mostrar/ocultar	    v-show="isVisible"
+v-slot	    Slots	            v-slot:header
+
+<!-- components/MyComponent.vue -->
+<template>
+  <div class="my-component">
+    <h2>{{ title }}</h2>
+    <slot></slot>
+  </div>
+</template>
+
+<script setup>
+defineProps({
+  title: {
+    type: String,
+    required: true
+  }
+})
+</script>
+
+<style scoped>
+.my-component {
+  border: 1px solid #ccc;
+  padding: 1rem;
+}
+</style>
+
+<template>
+  <MyComponent title="Mi Componente">
+    <p>Contenido del slot</p>
+  </MyComponent>
+</template>
+
+<script setup>
+import MyComponent from './components/MyComponent.vue'
+</script>
+
+<script setup>
+import { ref, reactive, computed, watch } from 'vue'
+
+// Variables reactivas
+const count = ref(0) // Para valores primitivos
+const user = reactive({ // Para objetos
+  name: 'Juan',
+  age: 25
+})
+
+// Computed properties
+const isAdult = computed(() => user.age >= 18)
+
+// Watchers
+watch(count, (newValue, oldValue) => {
+  console.log(`Count changed from ${oldValue} to ${newValue}`)
+})
+
+// Watch múltiple
+watch([count, user], ([newCount, newUser]) => {
+  console.log('Multiple values changed')
+})
+
+// Watch profundo para objetos
+watch(user, (newUser) => {
+  console.log('User changed:', newUser)
+}, { deep: true })
+</script>
+
+<!-- ChildComponent.vue -->
+<template>
+  <div>
+    <input :value="modelValue" @input="$emit('update:modelValue', $event.target.value)">
+    <button @click="$emit('customEvent', 'data')">Emitir</button>
+  </div>
+</template>
+
+<script setup>
+defineProps({
+  modelValue: String
+})
+
+defineEmits(['update:modelValue', 'customEvent'])
+</script>
+
+<template>
+  <ChildComponent 
+    v-model="inputValue"
+    @customEvent="handleEvent"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import ChildComponent from './ChildComponent.vue'
+
+const inputValue = ref('')
+const handleEvent = (data) => {
+  console.log('Event received:', data)
+}
+</script>
+
+npm install vue-router@4
+
+// router/index.js
+import { createRouter, createWebHistory } from 'vue-router'
+import Home from '../views/Home.vue'
+import About from '../views/About.vue'
+
+const routes = [
+  {
+    path: '/',
+    name: 'Home',
+    component: Home
+  },
+  {
+    path: '/about',
+    name: 'About',
+    component: About
+  },
+  {
+    path: '/user/:id',
+    name: 'User',
+    component: () => import('../views/User.vue') // Lazy loading
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes
+})
+
+export default router
+
+<template>
+  <nav>
+    <router-link to="/">Home</router-link>
+    <router-link :to="{ name: 'About' }">About</router-link>
+  </nav>
+  
+  <router-view></router-view>
+</template>
+
+<script setup>
+import { useRouter, useRoute } from 'vue-router'
+
+const router = useRouter()
+const route = useRoute()
+
+// Navegación programática
+const goToAbout = () => {
+  router.push('/about')
+}
+
+// Acceder a parámetros
+const userId = route.params.id
+</script>
+
+npm install pinia
+
+// stores/counter.js
+import { defineStore } from 'pinia'
+
+export const useCounterStore = defineStore('counter', {
+  state: () => ({
+    count: 0,
+    user: null
+  }),
+  getters: {
+    doubleCount: (state) => state.count * 2,
+    isAuthenticated: (state) => !!state.user
+  },
+  actions: {
+    increment() {
+      this.count++
+    },
+    async login(credentials) {
+      // Lógica async
+      this.user = await api.login(credentials)
+    }
+  }
+})
+
+<template>
+  <div>
+    <p>Count: {{ counter.count }}</p>
+    <p>Double: {{ counter.doubleCount }}</p>
+    <button @click="counter.increment()">+</button>
+  </div>
+</template>
+
+<script setup>
+import { useCounterStore } from '@/stores/counter'
+
+const counter = useCounterStore()
+</script>
+
+// composables/useApi.js
+import { ref } from 'vue'
+
+export function useApi(url) {
+  const data = ref(null)
+  const loading = ref(false)
+  const error = ref(null)
+
+  const fetchData = async () => {
+    loading.value = true
+    try {
+      const response = await fetch(url)
+      data.value = await response.json()
+    } catch (err) {
+      error.value = err
+    } finally {
+      loading.value = false
+    }
+  }
+
+  return {
+    data,
+    loading,
+    error,
+    fetchData
+  }
+}
+
+<script setup>
+import { useApi } from '@/composables/useApi'
+
+const { data, loading, error, fetchData } = useApi('/api/users')
+
+// Llamar al inicializar
+fetchData()
+</script>
+
+<script setup>
+import { 
+  onBeforeMount, 
+  onMounted, 
+  onBeforeUpdate, 
+  onUpdated,
+  onBeforeUnmount, 
+  onUnmounted,
+  onErrorCaptured
+} from 'vue'
+
+onBeforeMount(() => {
+  console.log('Antes de montar')
+})
+
+onMounted(() => {
+  console.log('Componente montado')
+  // Buen lugar para llamadas API
+})
+
+onBeforeUnmount(() => {
+  console.log('Antes de desmontar')
+  // Limpiar event listeners, timers, etc.
+})
+
+onUnmounted(() => {
+  console.log('Componente desmontado')
+})
+
+onErrorCaptured((error) => {
+  console.error('Error capturado:', error)
+})
+</script>
+
+npm install axios
+
+// services/api.js
+import axios from 'axios'
+
+const api = axios.create({
+  baseURL: 'https://api.example.com',
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json'
+  }
+})
+
+// Interceptors
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token')
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
+
+export default api
+
+<script setup>
+import { ref } from 'vue'
+import api from '@/services/api'
+
+const users = ref([])
+const loading = ref(false)
+
+const fetchUsers = async () => {
+  loading.value = true
+  try {
+    const response = await api.get('/users')
+    users.value = response.data
+  } catch (error) {
+    console.error('Error fetching users:', error)
+  } finally {
+    loading.value = false
+  }
+}
+
+// POST example
+const createUser = async (userData) => {
+  try {
+    const response = await api.post('/users', userData)
+    return response.data
+  } catch (error) {
+    throw error
+  }
+}
+</script>
+
+npm install -g @vue/cli
+vue create my-project
+
+npm create vite@latest my-vue-app -- --template vue
+cd my-vue-app
+npm install
+npm run dev
+
+src/
+├── components/     # Componentes reutilizables
+├── views/         # Vistas/páginas
+├── stores/        # Pinia stores
+├── router/        # Vue Router
+├── composables/   # Custom composables
+├── services/      # API calls
+├── assets/        # Imágenes, fuentes
+└── utils/         # Utilidades
+
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore"
+  }
+}
+
+

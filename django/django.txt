@@ -1,0 +1,260 @@
+Virtual Environment: Siempre usa venv o virtualenv
+
+PEP8: Sigue el estilo de código Python
+
+Docstrings: Documenta tus funciones y clases
+
+Type Hints: Usa tipado estático (Python 3.6+)
+
+Testing: Escribe tests para tu código Python
+
+
+mi_proyecto/
+├── manage.py          # Script de administración
+├── mi_proyecto/       # Configuración del proyecto
+│   ├── __init__.py
+│   ├── settings.py    # Configuración
+│   ├── urls.py        # URLs principales
+│   └── wsgi.py        # WSGI config
+└── mi_app/            # Una aplicación
+    ├── __init__.py
+    ├── admin.py       # Configuración del admin
+    ├── apps.py        # Configuración de la app
+    ├── models.py      # Modelos de datos
+    ├── views.py       # Vistas
+    ├── urls.py        # URLs de la app
+    └── templates/     # Plantillas HTML
+
+# Instalación
+pip install django
+
+# Crear proyecto
+django-admin startproject mi_proyecto
+
+# Crear aplicación
+python manage.py startapp mi_app
+
+# Servidor de desarrollo
+python manage.py runserver
+
+# Migraciones
+python manage.py makemigrations
+python manage.py migrate
+
+# Crear superusuario
+python manage.py createsuperuser
+
+# mi_app/models.py
+from django.db import models
+
+class Producto(models.Model):
+    # Campos de la base de datos
+    nombre = models.CharField(max_length=100)
+    precio = models.DecimalField(max_digits=10, decimal_places=2)
+    descripcion = models.TextField()
+    disponible = models.BooleanField(default=True)
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+    
+    # Relaciones
+    categoria = models.ForeignKey('Categoria', on_delete=models.CASCADE)
+    
+    # Métodos de Python
+    def __str__(self):
+        return self.nombre
+    
+    def precio_con_iva(self):
+        return self.precio * 1.21
+
+class Categoria(models.Model):
+    nombre = models.CharField(max_length=50)
+    
+    def __str__(self):
+        return self.nombre
+
+# Después de crear modelos, ejecutar:
+# python manage.py makemigrations
+# python manage.py migrate
+
+# mi_app/views.py
+from django.shortcuts import render, get_object_or_404, redirect
+from django.http import HttpResponse
+from .models import Producto
+from .forms import ProductoForm
+
+# Vista basada en función
+def lista_productos(request):
+    productos = Producto.objects.all()  # QuerySet de Python
+    return render(request, 'productos/lista.html', {'productos': productos})
+
+def detalle_producto(request, pk):
+    producto = get_object_or_404(Producto, pk=pk)
+    return render(request, 'productos/detalle.html', {'producto': producto})
+
+def crear_producto(request):
+    if request.method == 'POST':
+        form = ProductoForm(request.POST)
+        if form.is_valid():  # Validación con Python
+            form.save()
+            return redirect('lista_productos')
+    else:
+        form = ProductoForm()
+    return render(request, 'productos/crear.html', {'form': form})
+
+# Vista basada en clase
+from django.views.generic import ListView, DetailView
+
+class ProductoListView(ListView):
+    model = Producto
+    template_name = 'productos/lista.html'
+    context_object_name = 'productos'
+    
+class ProductoDetailView(DetailView):
+    model = Producto
+    template_name = 'productos/detalle.html'
+
+# mi_app/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.lista_productos, name='lista_productos'),
+    path('producto/<int:pk>/', views.detalle_producto, name='detalle_producto'),
+    path('crear/', views.crear_producto, name='crear_producto'),
+]
+
+# mi_proyecto/urls.py (principal)
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('mi_app.urls')),
+]
+
+<!-- productos/lista.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Productos</h1>
+
+<!-- Lógica de Python en templates -->
+{% if productos %}
+    <ul>
+    {% for producto in productos %}
+        <li>
+            {{ producto.nombre }} - ${{ producto.precio }}
+            <!-- Llamada a método de Python -->
+            (IVA: ${{ producto.precio_con_iva }})
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay productos disponibles.</p>
+{% endif %}
+
+<!-- Condicionales de Python -->
+{% if user.is_authenticated %}
+    <a href="{% url 'crear_producto' %}">Crear nuevo producto</a>
+{% endif %}
+{% endblock %}
+
+# mi_app/forms.py
+from django import forms
+from .models import Producto
+
+class ProductoForm(forms.ModelForm):
+    class Meta:
+        model = Producto
+        fields = ['nombre', 'precio', 'descripcion', 'categoria']
+        widgets = {
+            'descripcion': forms.Textarea(attrs={'rows': 4}),
+        }
+    
+    # Validación personalizada con Python
+    def clean_precio(self):
+        precio = self.cleaned_data['precio']
+        if precio <= 0:
+            raise forms.ValidationError("El precio debe ser mayor a 0")
+        return precio
+
+# mi_app/admin.py
+from django.contrib import admin
+from .models import Producto, Categoria
+
+@admin.register(Producto)
+class ProductoAdmin(admin.ModelAdmin):
+    list_display = ['nombre', 'precio', 'categoria', 'disponible']
+    list_filter = ['categoria', 'disponible']
+    search_fields = ['nombre', 'descripcion']
+    list_editable = ['precio', 'disponible']
+
+@admin.register(Categoria)
+class CategoriaAdmin(admin.ModelAdmin):
+    list_display = ['nombre']
+
+# settings.py
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',  # Para desarrollo
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+# Para PostgreSQL (recomendado producción)
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'mydatabase',
+        'USER': 'mydatabaseuser',
+        'PASSWORD': 'mypassword',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
+
+# Consultas con Python puro
+productos_baratos = Producto.objects.filter(precio__lt=100)
+producto = Producto.objects.get(nombre="Laptop")
+productos_ordenados = Producto.objects.all().order_by('-precio')
+
+# Métodos de Python en modelos
+for producto in productos_baratos:
+    print(f"{producto.nombre}: {producto.precio_con_iva()}")
+
+# mi_app/signals.py
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from .models import Producto
+
+@receiver(post_save, sender=Producto)
+def producto_guardado(sender, instance, created, **kwargs):
+    if created:
+        print(f"Nuevo producto creado: {instance.nombre}")
+    else:
+        print(f"Producto actualizado: {instance.nombre}")
+
+# management/commands/mi_script.py
+from django.core.management.base import BaseCommand
+from mi_app.models import Producto
+
+class Command(BaseCommand):
+    help = 'Script personalizado de Python'
+    
+    def handle(self, *args, **options):
+        # Lógica de Python puro
+        productos = Producto.objects.all()
+        for producto in productos:
+            producto.precio *= 1.1  # Aumentar 10% el precio
+            producto.save()
+        
+        self.stdout.write('Precios actualizados exitosamente')
+
+# Comandos de gestión
+python manage.py shell           # Consola interactiva Python
+python manage.py dbshell         # Consola de base de datos
+python manage.py test            # Ejecutar tests
+python manage.py collectstatic   # Recoger archivos estáticos
+
+# Para producción
+pip freeze > requirements.txt    # Guardar dependencias Python
+

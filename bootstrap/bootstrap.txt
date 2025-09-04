@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Proyecto</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Contenido -->
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+npm install bootstrap @popperjs/core
+
+// Importar en tu JS principal
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'
+
+
+Breakpoint	        Clase	Dimensiones
+Extra small	        None	<576px
+Small	            sm	    ≥576px
+Medium	            md	    ≥768px
+Large	            lg	    ≥992px
+Extra large	        xl	    ≥1200px
+Extra extra large	xxl	    ≥1400px
+
+<div class="container"> <!-- Contenedor fijo -->
+    <div class="row"> <!-- Fila -->
+        <div class="col-12 col-md-6 col-lg-4"> <!-- Columna -->
+            Contenido
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+            Contenido
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+            Contenido
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid"> <!-- Contenedor fluido (100% width) -->
+    <!-- Contenido -->
+</div>
+
+<!-- 2 columnas en desktop, 1 en mobile -->
+<div class="row">
+    <div class="col-12 col-md-6">Columna 1</div>
+    <div class="col-12 col-md-6">Columna 2</div>
+</div>
+
+<!-- 3 columnas iguales -->
+<div class="row">
+    <div class="col">Auto</div>
+    <div class="col">Auto</div>
+    <div class="col">Auto</div>
+</div>
+
+<!-- Columnas con tamaños específicos -->
+<div class="row">
+    <div class="col-8">8/12</div>
+    <div class="col-4">4/12</div>
+</div>
+
+<button type="button" class="btn btn-primary">Primary</button>
+<button type="button" class="btn btn-secondary">Secondary</button>
+<button type="button" class="btn btn-success">Success</button>
+<button type="button" class="btn btn-danger">Danger</button>
+<button type="button" class="btn btn-warning">Warning</button>
+<button type="button" class="btn btn-info">Info</button>
+<button type="button" class="btn btn-light">Light</button>
+<button type="button" class="btn btn-dark">Dark</button>
+<button type="button" class="btn btn-link">Link</button>
+
+<!-- Outline -->
+<button type="button" class="btn btn-outline-primary">Outline</button>
+
+<!-- Tamaños -->
+<button type="button" class="btn btn-primary btn-sm">Small</button>
+<button type="button" class="btn btn-primary">Normal</button>
+<button type="button" class="btn btn-primary btn-lg">Large</button>
+
+<!-- Estado disabled -->
+<button type="button" class="btn btn-primary" disabled>Disabled</button>
+
+<div class="alert alert-primary" role="alert">
+    Alerta primary
+</div>
+<div class="alert alert-success" role="alert">
+    <strong>Éxito!</strong> Operación completada.
+</div>
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <strong>Error!</strong> Algo salió mal.
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+
+<h1>Heading <span class="badge bg-secondary">New</span></h1>
+<span class="badge bg-primary">Primary</span>
+<span class="badge bg-success rounded-pill">Pill</span>
+
+<div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+</div>
+
+<div class="spinner-grow text-success" role="status">
+    <span class="visually-hidden">Loading...</span>
+</div>
+
+<!-- Margin -->
+<div class="m-1">margin: 0.25rem</div>
+<div class="m-2">margin: 0.5rem</div>
+<div class="m-3">margin: 1rem</div>
+<div class="m-4">margin: 1.5rem</div>
+<div class="m-5">margin: 3rem</div>
+
+<!-- Padding -->
+<div class="p-3">padding: 1rem</div>
+
+<!-- Direcciones -->
+<div class="mt-3">margin-top</div>
+<div class="mb-3">margin-bottom</div>
+<div class="ms-3">margin-start (left)</div>
+<div class="me-3">margin-end (right)</div>
+<div class="mx-3">margin left & right</div>
+<div class="my-3">margin top & bottom</div>
+
+<p class="text-start">Texto izquierda</p>
+<p class="text-center">Texto centrado</p>
+<p class="text-end">Texto derecha</p>
+
+<p class="text-primary">Color primary</p>
+<p class="text-muted">Texto muted</p>
+
+<p class="fw-bold">Bold</p>
+<p class="fst-italic">Italic</p>
+
+<p class="fs-1">Tamaño 1</p>
+<p class="fs-6">Tamaño 6</p>
+
+<div class="bg-primary text-white">Fondo primary</div>
+<div class="bg-light border">Borde default</div>
+<div class="bg-white border border-primary">Borde primary</div>
+<div class="bg-white rounded">Bordes redondeados</div>
+<div class="bg-white rounded-circle">Círculo</div>
+
+<div class="d-none">Oculto</div>
+<div class="d-block">Visible como block</div>
+<div class="d-flex">Flexbox</div>
+<div class="d-md-block">Visible en md+</div>
+
+<div class="invisible">Invisible pero ocupa espacio</div>
+
+<form>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" placeholder="nombre@ejemplo.com">
+    </div>
+    
+    <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="password">
+    </div>
+    
+    <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="remember">
+        <label class="form-check-label" for="remember">Recordarme</label>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Enviar</button>
+</form>
+
+<select class="form-select">
+    <option selected>Selecciona una opción</option>
+    <option value="1">Opción 1</option>
+    <option value="2">Opción 2</option>
+</select>
+
+<textarea class="form-control" rows="3" placeholder="Escribe aquí..."></textarea>
+
+<form class="needs-validation" novalidate>
+    <div class="mb-3">
+        <label for="validationEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="validationEmail" required>
+        <div class="invalid-feedback">
+            Por favor ingresa un email válido.
+        </div>
+    </div>
+</form>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Mi Sitio</a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Servicios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Contacto</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Logo</a>
+        
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Productos
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Laptops</a></li>
+                        <li><a class="dropdown-item" href="#">Phones</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Accesorios</a></li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <form class="d-flex">
+                <input class="form-control me-2" type="search" placeholder="Buscar">
+                <button class="btn btn-outline-success" type="submit">Buscar</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- Botón para abrir modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+    Abrir Modal
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Título del Modal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Contenido del modal</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="width: 18rem;">
+    <img src="imagen.jpg" class="card-img-top" alt="...">
+    <div class="card-body">
+        <h5 class="card-title">Título de Card</h5>
+        <p class="card-text">Texto descriptivo de la card.</p>
+        <a href="#" class="btn btn-primary">Ir a</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        Featured
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Special title treatment</h5>
+        <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+        <a href="#" class="btn btn-primary">Go somewhere</a>
+    </div>
+    <div class="card-footer text-muted">
+        2 days ago
+    </div>
+</div>
+
+<img src="imagen.jpg" class="img-fluid" alt="Imagen responsive">
+
+<img src="imagen.jpg" class="img-thumbnail" alt="Thumbnail">
+
+<figure class="figure">
+    <img src="imagen.jpg" class="figure-img img-fluid rounded" alt="...">
+    <figcaption class="figure-caption">Una caption para la imagen.</figcaption>
+</figure>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Juan</td>
+                <td>juan@email.com</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+:root {
+    --bs-primary: #ff6b35;
+    --bs-primary-rgb: 255, 107, 53;
+    --bs-body-font-family: 'Roboto', sans-serif;
+}
+
+.btn-custom {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+<div class="custom-class">Contenido</div>
+
+.custom-class {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+<!-- CDN -->
+<i class="bi bi-heart"></i>
+<i class="bi bi-heart-fill"></i>
+<i class="bi bi-arrow-right"></i>
+
+<!-- Tamaños -->
+<i class="bi bi-star fs-1"></i>
+<i class="bi bi-star fs-3"></i>
+<i class="bi bi-star fs-6"></i>
+
+<!-- Colores -->
+<i class="bi bi-check-circle text-success"></i>
+<i class="bi bi-x-circle text-danger"></i>
+
+<!-- En botones -->
+<button class="btn btn-primary">
+    <i class="bi bi-download me-2"></i>
+    Descargar
+</button>
+
+<i class="bi bi-house"></i> <!-- Casa -->
+<i class="bi bi-person"></i> <!-- Persona -->
+<i class="bi bi-search"></i> <!-- Búsqueda -->
+<i class="bi bi-cart"></i> <!-- Carrito -->
+<i class="bi bi-bell"></i> <!-- Campana -->
+<i class="bi bi-gear"></i> <!-- Configuración -->
+<i class="bi bi-envelope"></i> <!-- Email -->
+<i class="bi bi-heart"></i> <!-- Corazón -->
+<i class="bi bi-star"></i> <!-- Estrella -->
+<i class="bi bi-list"></i> <!-- Menú hamburguesa -->
+
+// Inicializar tooltips
+var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl)
+})
+
+// Inicializar popovers
+var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+    return new bootstrap.Popover(popoverTriggerEl)
+})
+
+// Controlar modales programáticamente
+var myModal = new bootstrap.Modal(document.getElementById('myModal'))
+myModal.show()
+myModal.hide()
+
+var myModal = document.getElementById('myModal')
+myModal.addEventListener('show.bs.modal', function (event) {
+    // Hacer algo cuando el modal se muestra
+})

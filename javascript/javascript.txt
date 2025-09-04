@@ -1,0 +1,483 @@
+// Comentarios de una línea
+/* Comentarios de 
+múltiples líneas */
+
+// Output
+console.log("Hola Mundo");
+alert("Mensaje");
+document.write("Texto en página");
+
+// Input
+let nombre = prompt("¿Cuál es tu nombre?");
+
+// Declaración de variables
+var variableVieja = "no usar"; // ES5 (evitar)
+let variableMutable = "puede cambiar";
+const constante = "no cambia";
+
+// Tipos de datos
+const string = "Texto";
+const number = 42;
+const boolean = true;
+const nulo = null;
+const indefinido = undefined;
+const simbolo = Symbol('id');
+const bigInt = 9007199254740991n;
+
+// Typeof
+console.log(typeof "Hola"); // "string"
+console.log(typeof 42);     // "number"
+console.log(typeof true);   // "boolean"
+
+// Aritméticos
+let suma = 5 + 3;       // 8
+let resta = 5 - 3;      // 2
+let multiplicacion = 5 * 3; // 15
+let division = 15 / 3;  // 5
+let modulo = 10 % 3;    // 1
+let exponente = 2 ** 3; // 8
+
+// Comparación
+5 == "5";   // true (solo valor)
+5 === "5";  // false (valor y tipo)
+5 != "5";   // false
+5 !== "5";  // true
+10 > 5;     // true
+10 < 5;     // false
+10 >= 10;   // true
+
+// Lógicos
+true && false;  // AND → false
+true || false;  // OR → true
+!true;          // NOT → false
+
+// Ternario
+let edad = 18;
+let puedeVotar = edad >= 18 ? "Sí" : "No";
+
+// If-else
+if (condicion) {
+    // código
+} else if (otraCondicion) {
+    // código
+} else {
+    // código
+}
+
+// Switch
+switch (fruta) {
+    case "manzana":
+        console.log("Es una manzana");
+        break;
+    case "naranja":
+        console.log("Es una naranja");
+        break;
+    default:
+        console.log("Fruta desconocida");
+}
+
+// For loop
+for (let i = 0; i < 5; i++) {
+    console.log(i);
+}
+
+// While loop
+let i = 0;
+while (i < 5) {
+    console.log(i);
+    i++;
+}
+
+// Do-while loop
+let j = 0;
+do {
+    console.log(j);
+    j++;
+} while (j < 5);
+
+// For...of (arrays)
+for (let elemento of array) {
+    console.log(elemento);
+}
+
+// For...in (objetos)
+for (let clave in objeto) {
+    console.log(clave, objeto[clave]);
+}
+
+// Declaración de función
+function saludar(nombre) {
+    return `Hola ${nombre}`;
+}
+
+// Expresión de función
+const sumar = function(a, b) {
+    return a + b;
+};
+
+// Arrow function (ES6+)
+const multiplicar = (a, b) => a * b;
+const cuadrado = x => x * x;
+
+// Parámetros por defecto
+function crearUsuario(nombre, edad = 18) {
+    return { nombre, edad };
+}
+
+// Rest parameters
+function sumarTodo(...numeros) {
+    return numeros.reduce((acc, num) => acc + num, 0);
+}
+
+// IIFE (Immediately Invoked Function Expression)
+(function() {
+    console.log("Función auto-ejecutada");
+})();
+
+// Crear arrays
+const frutas = ["manzana", "naranja", "plátano"];
+const numeros = new Array(1, 2, 3);
+
+// Métodos comunes
+frutas.push("uva");        // Añadir al final
+frutas.pop();              // Remover del final
+frutas.unshift("limón");   // Añadir al inicio
+frutas.shift();            // Remover del inicio
+frutas.includes("manzana"); // true
+frutas.indexOf("naranja"); // 1
+
+// Métodos de transformación
+const dobles = numeros.map(num => num * 2);
+const pares = numeros.filter(num => num % 2 === 0);
+const suma = numeros.reduce((acc, num) => acc + num, 0);
+frutas.forEach(fruta => console.log(fruta));
+
+// Spread operator
+const nuevoArray = [...frutas, "mango"];
+const copiaArray = [...frutas];
+
+// Destructuring
+const [primera, segunda] = frutas;
+const [primero, ...resto] = numeros;
+
+// Crear objetos
+const persona = {
+    nombre: "Juan",
+    edad: 30,
+    ciudad: "Madrid",
+    saludar: function() {
+        return `Hola, soy ${this.nombre}`;
+    }
+};
+
+// Acceder a propiedades
+persona.nombre;     // "Juan"
+persona["edad"];    // 30
+
+// Métodos útiles
+Object.keys(persona);    // ["nombre", "edad", "ciudad"]
+Object.values(persona);  // ["Juan", 30, "Madrid"]
+Object.entries(persona); // [["nombre", "Juan"], ...]
+
+// Spread operator en objetos
+const nuevaPersona = { ...persona, pais: "España" };
+
+// Destructuring
+const { nombre, edad } = persona;
+const { nombre: firstName, edad: age } = persona;
+
+// Métodos de objeto
+const clone = Object.assign({}, persona);
+Object.freeze(persona); // Hacer objeto inmutable
+
+// Seleccionar elementos
+const elemento = document.getElementById("miId");
+const elementos = document.querySelectorAll(".miClase");
+const primerElemento = document.querySelector(".miClase");
+
+// Crear elementos
+const nuevoDiv = document.createElement("div");
+const nuevoTexto = document.createTextNode("Hola Mundo");
+
+// Modificar elementos
+elemento.textContent = "Nuevo texto";
+elemento.innerHTML = "<strong>Texto</strong> con HTML";
+elemento.setAttribute("id", "nuevoId");
+elemento.classList.add("nueva-clase");
+elemento.classList.remove("clase-vieja");
+elemento.classList.toggle("clase-activa");
+elemento.style.color = "red";
+
+// Manipular DOM
+document.body.appendChild(nuevoDiv);
+elemento.parentNode.removeChild(elemento);
+elemento.replaceChild(nuevoElemento, viejoElemento);
+
+// Event listeners
+elemento.addEventListener("click", function(e) {
+    console.log("Click!", e.target);
+});
+
+// Eventos comunes
+elemento.addEventListener("click", handler);
+elemento.addEventListener("dblclick", handler);
+elemento.addEventListener("mouseover", handler);
+elemento.addEventListener("mouseout", handler);
+elemento.addEventListener("keydown", handler);
+elemento.addEventListener("submit", handler);
+elemento.addEventListener("change", handler);
+elemento.addEventListener("input", handler);
+
+// Event delegation
+document.body.addEventListener("click", function(e) {
+    if (e.target.matches(".boton")) {
+        console.log("Botón clickeado");
+    }
+});
+
+// Prevenir comportamiento default
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    // manejar submit
+});
+
+// Event object properties
+elemento.addEventListener("click", function(e) {
+    e.target;        // elemento que disparó el evento
+    e.currentTarget; // elemento con el event listener
+    e.type;          // tipo de evento
+    e.clientX;       // coordenada X del mouse
+    e.key;           // tecla presionada
+});
+
+// Promesas
+function obtenerDatos() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve("Datos recibidos");
+            // reject("Error al obtener datos");
+        }, 1000);
+    });
+}
+
+obtenerDatos()
+    .then(datos => console.log(datos))
+    .catch(error => console.error(error))
+    .finally(() => console.log("Finalizado"));
+
+// Async/Await
+async function procesarDatos() {
+    try {
+        const datos = await obtenerDatos();
+        console.log(datos);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+// Fetch API
+async function fetchData() {
+    try {
+        const response = await fetch('https://api.ejemplo.com/data');
+        if (!response.ok) throw new Error('Error en la respuesta');
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+
+// Múltiples requests
+async function fetchMultiple() {
+    const [data1, data2] = await Promise.all([
+        fetch('/api/data1').then(r => r.json()),
+        fetch('/api/data2').then(r => r.json())
+    ]);
+    return { data1, data2 };
+}
+
+// Template literals
+const nombre = "Juan";
+const saludo = `Hola ${nombre}, tienes ${edad} años`;
+
+// Default parameters
+function crearUsuario(nombre, rol = "usuario") {
+    return { nombre, rol };
+}
+
+// Enhanced object literals
+const nombre = "Ana";
+const edad = 25;
+const usuario = { nombre, edad, saludar() { return "Hola"; } };
+
+// Optional chaining
+const ciudad = usuario?.direccion?.ciudad; // undefined si no existe
+
+// Nullish coalescing
+const nombre = usuario.nombre ?? "Anónimo"; // Solo si null/undefined
+
+// Modules (export/import)
+// math.js
+export const sumar = (a, b) => a + b;
+export const PI = 3.1416;
+
+// app.js
+import { sumar, PI } from './math.js';
+
+// String methods
+"hello".toUpperCase();      // "HELLO"
+"HELLO".toLowerCase();      // "hello"
+" hello ".trim();           // "hello"
+"hello".includes("ell");    // true
+"hello".startsWith("he");   // true
+"hello".endsWith("lo");     // true
+"hello".repeat(3);          // "hellohellohello"
+
+// Number methods
+Number.parseInt("42px");    // 42
+Number.parseFloat("3.14cm"); // 3.14
+Number.isInteger(42);       // true
+(3.1416).toFixed(2);        // "3.14"
+
+// Math methods
+Math.random();              // número aleatorio 0-1
+Math.floor(3.7);            // 3
+Math.ceil(3.2);             // 4
+Math.round(3.5);            // 4
+Math.max(1, 2, 3);          // 3
+Math.min(1, 2, 3);          // 1
+
+// Date
+const ahora = new Date();
+ahora.getFullYear();        // 2024
+ahora.getMonth();           // 0-11
+ahora.getDate();            // día del mes
+ahora.getDay();             // día de la semana (0-6)
+ahora.toLocaleDateString(); // "5/1/2024"
+
+// Try-catch
+try {
+    // código que puede fallar
+    const resultado = operacionRiesgosa();
+} catch (error) {
+    console.error("Error:", error.message);
+} finally {
+    console.log("Esto siempre se ejecuta");
+}
+
+// Custom errors
+class CustomError extends Error {
+    constructor(mensaje) {
+        super(mensaje);
+        this.name = "CustomError";
+    }
+}
+
+// Throw error
+function dividir(a, b) {
+    if (b === 0) {
+        throw new Error("División por cero");
+    }
+    return a / b;
+}
+
+// Error types
+try {
+    // código
+} catch (error) {
+    if (error instanceof TypeError) {
+        console.log("Error de tipo");
+    } else if (error instanceof RangeError) {
+        console.log("Error de rango");
+    } else {
+        console.log("Error desconocido");
+    }
+}
+
+// Guardar datos
+localStorage.setItem("nombre", "Juan");
+localStorage.setItem("usuario", JSON.stringify({ nombre: "Ana", edad: 25 }));
+
+// Obtener datos
+const nombre = localStorage.getItem("nombre");
+const usuario = JSON.parse(localStorage.getItem("usuario") || "{}");
+
+// Remover datos
+localStorage.removeItem("nombre");
+localStorage.clear(); // limpiar todo
+
+// Session storage (similar pero se borra al cerrar navegador)
+sessionStorage.setItem("token", "abc123");
+
+// Verificar soporte
+if (typeof Storage !== "undefined") {
+    // localStorage disponible
+} else {
+    console.log("LocalStorage no soportado");
+}
+
+// JSON.stringify (objeto → string)
+const usuario = { nombre: "Juan", edad: 30 };
+const jsonString = JSON.stringify(usuario);
+// '{"nombre":"Juan","edad":30}'
+
+// JSON.parse (string → objeto)
+const usuarioObj = JSON.parse(jsonString);
+
+// Pretty print
+const prettyJson = JSON.stringify(usuario, null, 2);
+
+// Reviver function
+const usuario = JSON.parse(jsonString, (key, value) => {
+    if (key === "fechaNacimiento") {
+        return new Date(value);
+    }
+    return value;
+});
+
+// Handling errors
+try {
+    const data = JSON.parse(malformedJson);
+} catch (error) {
+    console.error("JSON inválido:", error);
+}
+
+// Debounce (para eventos frecuentes)
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Throttle (ejecutar cada X tiempo)
+function throttle(func, limit) {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+
+// Singleton pattern
+const Singleton = (function() {
+    let instance;
+    function createInstance() {
+        return { /* objeto único */ };
+    }
+    return {
+        getInstance: function() {
+            if (!instance) instance = createInstance();
+            return instance;
+        }
+    };
+})();
+
