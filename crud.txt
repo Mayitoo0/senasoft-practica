@@ -1,0 +1,121 @@
+<template>
+  <q-page class="q-pa-md">
+    <q-card>
+      <q-card-section>
+        <div class="text-h6">CRUD con Quasar y Vue</div>
+      </q-card-section>
+
+      <q-separator />
+
+      <!-- Tabla -->
+      <q-card-section>
+        <q-table
+          title="Lista de Items"
+          :rows="items"
+          :columns="columns"
+          row-key="id"
+          flat
+          bordered
+        >
+          <template v-slot:body-cell-actions="props">
+            <q-td :props="props">
+              <q-btn
+                dense
+                color="primary"
+                icon="edit"
+                @click="editItem(props.row)"
+              />
+              <q-btn
+                dense
+                color="negative"
+                icon="delete"
+                @click="deleteItem(props.row.id)"
+              />
+            </q-td>
+          </template>
+        </q-table>
+      </q-card-section>
+
+      <!-- Formulario agregar/editar -->
+      <q-card-section>
+        <q-input
+          filled
+          v-model="form.name"
+          label="Nombre del Item"
+          class="q-mb-sm"
+        />
+        <q-btn
+          label="Guardar"
+          color="positive"
+          @click="saveItem"
+        />
+      </q-card-section>
+    </q-card>
+  </q-page>
+</template>
+
+<script setup>
+import { ref, onMounted } from "vue";
+import { useQuasar } from "quasar";
+import axios from "axios";
+
+const $q = useQuasar();
+
+const apiUrl = "http://localhost:3000/api/items";
+
+const items = ref([]);
+const form = ref({ id: null, name: "" });
+
+const columns = [
+  { name: "id", label: "ID", field: "id", align: "left" },
+  { name: "name", label: "Nombre", field: "name", align: "left" },
+  { name: "actions", label: "Acciones", field: "actions", align: "center" },
+];
+
+// Obtener todos los items
+const getItems = async () => {
+  try {
+    const res = await axios.get(apiUrl);
+    items.value = res.data;
+  } catch (err) {
+    $q.notify({ type: "negative", message: "Error al cargar datos" });
+  }
+};
+
+// Guardar (crear o actualizar)
+const saveItem = async () => {
+  try {
+    if (form.value.id) {
+      await axios.put(`${apiUrl}/${form.value.id}`, form.value);
+      $q.notify({ type: "positive", message: "Item actualizado" });
+    } else {
+      await axios.post(apiUrl, form.value);
+      $q.notify({ type: "positive", message: "Item agregado" });
+    }
+    form.value = { id: null, name: "" };
+    getItems();
+  } catch (err) {
+    $q.notify({ type: "negative", message: "Error al guardar" });
+  }
+};
+
+// Editar item
+const editItem = (item) => {
+  form.value = { ...item };
+};
+
+// Eliminar item
+const deleteItem = async (id) => {
+  try {
+    await axios.delete(`${apiUrl}/${id}`);
+    $q.notify({ type: "warning", message: "Item eliminado" });
+    getItems();
+  } catch (err) {
+    $q.notify({ type: "negative", message: "Error al eliminar" });
+  }
+};
+
+onMounted(() => {
+  getItems();
+});
+</script>
